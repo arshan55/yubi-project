@@ -1,0 +1,4 @@
+# file: C:\Arshan\Projects\yubi project\src\mmagent\analytics\metrics.py
+# hypothesis_version: 6.135.26
+
+[0.0, 0.025, 0.975, 2000, 8675309, 'ci95_high', 'ci95_low', 'mean', 'std']

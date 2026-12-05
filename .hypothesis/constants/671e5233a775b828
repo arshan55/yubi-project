@@ -1,0 +1,4 @@
+# file: C:\Arshan\Projects\yubi project\src\mmagent\strategy\maker.py
+# hypothesis_version: 6.135.26
+
+[-10.0, 0.0, 0.01, 0.05, 0.15, 0.2, 0.45, 0.5, 0.75, 1.0, 2.0, 10.0, 'buy', 'crossed_input_book', 'full', 'halted', 'no_flow', 'no_inventory_skew', 'no_markout', 'no_pull', 'no_size', 'no_toxicity', 'no_valid_fair_value', 'no_widen', 'normal', 'rate_limited', 'sell', 'stale_requote', 'toxicity_cooldown', 'volatility_jump']

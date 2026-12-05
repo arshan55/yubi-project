@@ -1,0 +1,4 @@
+# file: C:\Arshan\Projects\yubi project\src\mmagent\sim\scenarios.py
+# hypothesis_version: 6.135.26
+
+[0.0, 100, 'flash_crash', 'high_vol', 'mean_reverting', 'quiet', 'regime_switching', 'trending']

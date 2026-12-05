@@ -1,0 +1,67 @@
+# AI audit notes
+
+## Confirmed incident — slotted price process omitted RNG field
+
+- Generated: a slotted `PriceProcess` assigned `self.rng` in `__post_init__` without declaring that attribute.
+- Symptom: first benchmark run raised `AttributeError: 'PriceProcess' object has no attribute 'rng'`.
+- Root cause: `slots=True` prevents dynamic attributes.
+- Fix: declared `rng` as an `init=False` dataclass field.
+- Regression: `test_price_process_is_seeded_and_advances` constructs two instances and compares their event sequences.
+
+Candidate review should specifically check: the GLFT formula’s parameter convention against the challenge source, whether end-of-run inventory marking masks adverse selection, and that the simplified probabilistic fill harness is not described as a queue-accurate simulator.
+
+## Confirmed incident — stale flow-skew variable after directional defense change
+
+- Generated: refactored toxicity flow handling into separate bid/ask protection but left the old `skew += flow_skew` reference in place.
+- Symptom: the market-maker test and quick run raised `NameError` during quote generation.
+- Root cause: the new defensive logic no longer defined a shared `flow_skew` variable.
+- Fix: removed the obsolete reference; directional protection is applied directly to bid and ask prices.
+- Regression: `test_positive_buy_flow_protects_ask_more_than_bid` exercises quote generation and side selection.
+
+## Test correction — rate-limit scenario correctly triggered the jump guard first
+
+- Generated: the initial rate-limit test moved the book by ten ticks, which legitimately activated the higher-priority volatility pull before ordinary quote throttling.
+- Symptom: the test received a pull quote and incorrectly expected the previous live quote.
+- Root cause: the test combined two independent behaviors instead of isolating the configured message budget.
+- Fix: use a one-tick move that changes the quote without tripping the jump threshold.
+- Regression: `test_message_rate_limit_preserves_last_quote` now isolates rate limiting; `test_large_price_jump_pulls_quotes` covers the higher-priority safety pull.
+
+## Confirmed incident — flow-side protection rounded away at integer ticks
+
+- Generated: initial directional protection used a sub-tick adjustment that could be hidden by outward tick rounding.
+- Symptom: `test_positive_buy_flow_protects_ask_more_than_bid` showed identical one-tick movement on both sides despite positive buy flow.
+- Root cause: the protection scale was too small relative to the integer tick grid and spread widening.
+- Fix: added a documented configurable directional protection scale and applied it before outward rounding.
+- Regression: the same test now verifies the exposed ask retreats farther than the bid.
+
+## Confirmed incident — container report directory was root-owned
+
+- Generated: Docker copied the host `benchmarks/` directory into the image before switching to the non-root user.
+- Symptom: the first run could not overwrite copied files; after removing them, the retry could not create `benchmarks/` under root-owned `/app`.
+- Root cause: the non-root user had no writable benchmark output directory.
+- Fix: stopped copying generated results and created `/app/benchmarks` owned by `appuser` before switching users.
+- Regression: rebuild the image and run the default command as `appuser`, verifying successful reports and exit status 0.
+
+## Confirmed incident — fill side was counted as both a hit and a miss
+
+- Generated: benchmark intensity sampling recorded a successful fill and then unconditionally added a no-fill observation for that same side/event.
+- Symptom: each filled quote was double-weighted in the online A/k regression, with contradictory hit and miss labels.
+- Root cause: fill outcomes and the later no-fill loop were not reconciled by side.
+- Fix: track filled sides per event and record exactly one outcome for each quoted side.
+- Regression: `test_benchmark_records_one_intensity_outcome_per_quoted_side` bounds observation count; intensity estimator synthetic recovery remains covered.
+
+## Confirmed incident — zero remaining capacity still emitted a one-lot quote
+
+- Generated: toxicity size reduction was clamped to at least one before applying position capacity, and zero capacity was not treated as a quote suppression condition.
+- Symptom: an over-limit inventory state could still produce a one-lot quote on the exposure-increasing side.
+- Root cause: quote quantity and position capacity were combined with an incorrect shared `max(1, ...)` clamp.
+- Fix: calculate bid and ask capacities independently, cap each nominal size, and emit no side when capacity is zero.
+- Regression: `test_out_of_bound_inventory_suppresses_exposure_increasing_quote`; scenario-level position assertion also checks bounded fills.
+
+## Test correction — inventory test replayed a duplicate sequence
+
+- Generated: the inventory-bound test reused the identical snapshot after duplicate-sequence rejection was added.
+- Symptom: the second assertion observed a defensive pull instead of the position-limit behavior it intended to test.
+- Root cause: the test did not advance sequence/time for a new market event.
+- Fix: create a new snapshot with a higher sequence.
+- Regression: the corrected test now reaches the inventory check; separate duplicate-event tests retain coverage of idempotent rejection.

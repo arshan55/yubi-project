@@ -1,0 +1,16 @@
+pytest==8.4.1
+hypothesis==6.135.26
+ruff==0.12.5
+mypy==1.17.1
+pytest-cov==6.2.1
+setuptools==80.9.0
+attrs==25.3.0
+coverage==7.10.1
+iniconfig==2.1.0
+mypy_extensions==1.1.0
+packaging==25.0
+pathspec==0.12.1
+pluggy==1.6.0
+Pygments==2.19.2
+sortedcontainers==2.4.0
+typing_extensions==4.15.0

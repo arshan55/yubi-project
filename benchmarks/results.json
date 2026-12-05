@@ -1,0 +1,1034 @@
+{
+  "seeds": [
+    1000,
+    1001
+  ],
+  "results": {
+    "fixed": {
+      "pnl": -17.5,
+      "pnl_std": 250.5,
+      "pnl_ci95_low": -268.0,
+      "pnl_ci95_high": 233.0,
+      "fills": 109.0,
+      "mean_abs_inventory": 5.581,
+      "markout_1": 1.9862794612794614,
+      "markout_5": 2.0327441077441075,
+      "markout_20": 2.2322301294692615,
+      "adverse_ratio": 0.12365319865319865,
+      "max_drawdown": 437.5,
+      "spread_capture_pnl": 218.0,
+      "inventory_markout_pnl": -235.5,
+      "fees_paid": 0.0,
+      "fill_rate": 0.02725,
+      "quote_uptime": 1.0,
+      "messages_per_event": 2.0,
+      "max_inventory": 12.5,
+      "inventory_p95": 11.0,
+      "pull_events": 0.0,
+      "p50_latency_ns": 1950.0,
+      "p95_latency_ns": 2650.0,
+      "p99_latency_ns": 2750.0,
+      "max_latency_ns": 9400.0,
+      "throughput_events_s": 487819.3686446849,
+      "sharpe_per_event": 0.006457584373789867
+    },
+    "as": {
+      "pnl": -21.0,
+      "pnl_std": 248.0,
+      "pnl_ci95_low": -269.0,
+      "pnl_ci95_high": 227.0,
+      "fills": 109.0,
+      "mean_abs_inventory": 5.581,
+      "markout_1": 1.953956228956229,
+      "markout_5": 2.0004208754208754,
+      "markout_20": 2.204278487524651,
+      "adverse_ratio": 0.15143097643097642,
+      "max_drawdown": 438,
+      "spread_capture_pnl": 214.5,
+      "inventory_markout_pnl": -235.5,
+      "fees_paid": 0.0,
+      "fill_rate": 0.02725,
+      "quote_uptime": 1.0,
+      "messages_per_event": 2.0,
+      "max_inventory": 12.5,
+      "inventory_p95": 11.0,
+      "pull_events": 0.0,
+      "p50_latency_ns": 2300.0,
+      "p95_latency_ns": 3200.0,
+      "p99_latency_ns": 3550.0,
+      "max_latency_ns": 19500.0,
+      "throughput_events_s": 446879.3833418952,
+      "sharpe_per_event": 0.006084657463695169
+    },
+    "glft_raw": {
+      "pnl": 251.0,
+      "pnl_std": 1098.0,
+      "pnl_ci95_low": -847.0,
+      "pnl_ci95_high": 1349.0,
+      "fills": 39.0,
+      "mean_abs_inventory": 19.00275,
+      "markout_1": 3.355769230769231,
+      "markout_5": 3.25,
+      "markout_20": 4.201923076923077,
+      "adverse_ratio": 0.22115384615384615,
+      "max_drawdown": 930,
+      "spread_capture_pnl": 128.0,
+      "inventory_markout_pnl": 123.0,
+      "fees_paid": 0.0,
+      "fill_rate": 0.00975,
+      "quote_uptime": 1.0,
+      "messages_per_event": 2.0,
+      "max_inventory": 20.0,
+      "inventory_p95": 20.0,
+      "pull_events": 0.0,
+      "p50_latency_ns": 9650.0,
+      "p95_latency_ns": 15200.0,
+      "p99_latency_ns": 18000.0,
+      "max_latency_ns": 52000.0,
+      "throughput_events_s": 97730.71800373541,
+      "sharpe_per_event": 0.006343891105820057
+    },
+    "full": {
+      "pnl": 481.0,
+      "pnl_std": 967.0,
+      "pnl_ci95_low": -486.0,
+      "pnl_ci95_high": 1448.0,
+      "fills": 91.5,
+      "mean_abs_inventory": 8.526250000000001,
+      "markout_1": 2.2762269938650306,
+      "markout_5": 1.63420245398773,
+      "markout_20": 2.441564417177914,
+      "adverse_ratio": 0.3941717791411043,
+      "max_drawdown": 428.5,
+      "spread_capture_pnl": 416.5,
+      "inventory_markout_pnl": 64.5,
+      "fees_paid": 0.0,
+      "fill_rate": 0.07038455995388163,
+      "quote_uptime": 0.35724999999999996,
+      "messages_per_event": 0.7144999999999999,
+      "max_inventory": 11.5,
+      "inventory_p95": 11.5,
+      "pull_events": 1284.5,
+      "p50_latency_ns": 113150.0,
+      "p95_latency_ns": 194300.0,
+      "p99_latency_ns": 213750.0,
+      "max_latency_ns": 387550.0,
+      "throughput_events_s": 9497.03489259311,
+      "sharpe_per_event": 0.025218247133791928
+    }
+  },
+  "matrix": {
+    "fixed|quiet|mixed": {
+      "n": 2,
+      "pnl": {
+        "mean": -17.5,
+        "std": 250.5,
+        "ci95_low": -268.0,
+        "ci95_high": 233.0
+      },
+      "adverse_ratio": {
+        "mean": 0.12365319865319865,
+        "std": 0.0218013468013468,
+        "ci95_low": 0.10185185185185185,
+        "ci95_high": 0.14545454545454545
+      },
+      "markout_1": {
+        "mean": 1.9862794612794614,
+        "std": 0.004461279461279388,
+        "ci95_low": 1.981818181818182,
+        "ci95_high": 1.9907407407407407
+      },
+      "markout_5": {
+        "mean": 2.0327441077441075,
+        "std": 0.069107744107744,
+        "ci95_low": 1.9636363636363636,
+        "ci95_high": 2.1018518518518516
+      },
+      "markout_20": {
+        "mean": 2.2322301294692615,
+        "std": 0.419146017319729,
+        "ci95_low": 1.8130841121495327,
+        "ci95_high": 2.6513761467889907
+      },
+      "fills": {
+        "mean": 109.0,
+        "std": 1.0,
+        "ci95_low": 108.0,
+        "ci95_high": 110.0
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "p99_latency_ns": {
+        "mean": 2750.0,
+        "std": 150.0,
+        "ci95_low": 2600.0,
+        "ci95_high": 2900.0
+      },
+      "sharpe_per_event": {
+        "mean": 0.006457584373789867,
+        "std": 0.020201825868318174,
+        "ci95_low": -0.013744241494528306,
+        "ci95_high": 0.02665941024210804
+      },
+      "spread_capture_pnl": {
+        "mean": 218.0,
+        "std": 2.0,
+        "ci95_low": 216.0,
+        "ci95_high": 220.0
+      },
+      "inventory_markout_pnl": {
+        "mean": -235.5,
+        "std": 252.5,
+        "ci95_low": -488.0,
+        "ci95_high": 17.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.02725,
+        "std": 0.0002500000000000002,
+        "ci95_low": 0.027,
+        "ci95_high": 0.0275
+      },
+      "inventory_p95": {
+        "mean": 11.0,
+        "std": 4.0,
+        "ci95_low": 7.0,
+        "ci95_high": 15.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "max_inventory": 17,
+      "max_drawdown": 712
+    },
+    "as|quiet|mixed": {
+      "n": 2,
+      "pnl": {
+        "mean": -21.0,
+        "std": 248.0,
+        "ci95_low": -269.0,
+        "ci95_high": 227.0
+      },
+      "adverse_ratio": {
+        "mean": 0.15143097643097642,
+        "std": 0.0059764309764309825,
+        "ci95_low": 0.14545454545454545,
+        "ci95_high": 0.1574074074074074
+      },
+      "markout_1": {
+        "mean": 1.953956228956229,
+        "std": 0.01877104377104377,
+        "ci95_low": 1.9351851851851851,
+        "ci95_high": 1.9727272727272727
+      },
+      "markout_5": {
+        "mean": 2.0004208754208754,
+        "std": 0.04587542087542085,
+        "ci95_low": 1.9545454545454546,
+        "ci95_high": 2.0462962962962963
+      },
+      "markout_20": {
+        "mean": 2.204278487524651,
+        "std": 0.43792334733773475,
+        "ci95_low": 1.766355140186916,
+        "ci95_high": 2.6422018348623855
+      },
+      "fills": {
+        "mean": 109.0,
+        "std": 1.0,
+        "ci95_low": 108.0,
+        "ci95_high": 110.0
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "p99_latency_ns": {
+        "mean": 3550.0,
+        "std": 150.0,
+        "ci95_low": 3400.0,
+        "ci95_high": 3700.0
+      },
+      "sharpe_per_event": {
+        "mean": 0.006084657463695169,
+        "std": 0.019880301981422703,
+        "ci95_low": -0.013795644517727534,
+        "ci95_high": 0.025964959445117872
+      },
+      "spread_capture_pnl": {
+        "mean": 214.5,
+        "std": 4.5,
+        "ci95_low": 210.0,
+        "ci95_high": 219.0
+      },
+      "inventory_markout_pnl": {
+        "mean": -235.5,
+        "std": 252.5,
+        "ci95_low": -488.0,
+        "ci95_high": 17.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.02725,
+        "std": 0.0002500000000000002,
+        "ci95_low": 0.027,
+        "ci95_high": 0.0275
+      },
+      "inventory_p95": {
+        "mean": 11.0,
+        "std": 4.0,
+        "ci95_low": 7.0,
+        "ci95_high": 15.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "max_inventory": 17,
+      "max_drawdown": 712
+    },
+    "glft_raw|quiet|mixed": {
+      "n": 2,
+      "pnl": {
+        "mean": 251.0,
+        "std": 1098.0,
+        "ci95_low": -847.0,
+        "ci95_high": 1349.0
+      },
+      "adverse_ratio": {
+        "mean": 0.22115384615384615,
+        "std": 0.009615384615384623,
+        "ci95_low": 0.21153846153846154,
+        "ci95_high": 0.23076923076923078
+      },
+      "markout_1": {
+        "mean": 3.355769230769231,
+        "std": 0.04807692307692313,
+        "ci95_low": 3.3076923076923075,
+        "ci95_high": 3.4038461538461537
+      },
+      "markout_5": {
+        "mean": 3.25,
+        "std": 0.21153846153846168,
+        "ci95_low": 3.0384615384615383,
+        "ci95_high": 3.4615384615384617
+      },
+      "markout_20": {
+        "mean": 4.201923076923077,
+        "std": 1.528846153846154,
+        "ci95_low": 2.673076923076923,
+        "ci95_high": 5.730769230769231
+      },
+      "fills": {
+        "mean": 39.0,
+        "std": 13.0,
+        "ci95_low": 26.0,
+        "ci95_high": 52.0
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "p99_latency_ns": {
+        "mean": 18000.0,
+        "std": 1000.0,
+        "ci95_low": 17000.0,
+        "ci95_high": 19000.0
+      },
+      "sharpe_per_event": {
+        "mean": 0.006343891105820057,
+        "std": 0.02605145804030138,
+        "ci95_low": -0.019707566934481325,
+        "ci95_high": 0.03239534914612144
+      },
+      "spread_capture_pnl": {
+        "mean": 128.0,
+        "std": 40.0,
+        "ci95_low": 88.0,
+        "ci95_high": 168.0
+      },
+      "inventory_markout_pnl": {
+        "mean": 123.0,
+        "std": 1138.0,
+        "ci95_low": -1015.0,
+        "ci95_high": 1261.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.00975,
+        "std": 0.00325,
+        "ci95_low": 0.0065,
+        "ci95_high": 0.013
+      },
+      "inventory_p95": {
+        "mean": 20.0,
+        "std": 0.0,
+        "ci95_low": 20.0,
+        "ci95_high": 20.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "max_inventory": 20,
+      "max_drawdown": 1220
+    },
+    "full|quiet|mixed": {
+      "n": 2,
+      "pnl": {
+        "mean": 481.0,
+        "std": 967.0,
+        "ci95_low": -486.0,
+        "ci95_high": 1448.0
+      },
+      "adverse_ratio": {
+        "mean": 0.3941717791411043,
+        "std": 0.1058282208588957,
+        "ci95_low": 0.2883435582822086,
+        "ci95_high": 0.5
+      },
+      "markout_1": {
+        "mean": 2.2762269938650306,
+        "std": 0.9262269938650307,
+        "ci95_low": 1.35,
+        "ci95_high": 3.2024539877300615
+      },
+      "markout_5": {
+        "mean": 1.63420245398773,
+        "std": 1.38420245398773,
+        "ci95_low": 0.25,
+        "ci95_high": 3.01840490797546
+      },
+      "markout_20": {
+        "mean": 2.441564417177914,
+        "std": 0.7915644171779141,
+        "ci95_low": 1.65,
+        "ci95_high": 3.233128834355828
+      },
+      "fills": {
+        "mean": 91.5,
+        "std": 71.5,
+        "ci95_low": 20.0,
+        "ci95_high": 163.0
+      },
+      "quote_uptime": {
+        "mean": 0.35724999999999996,
+        "std": 0.29325,
+        "ci95_low": 0.064,
+        "ci95_high": 0.6505
+      },
+      "p99_latency_ns": {
+        "mean": 213750.0,
+        "std": 64750.0,
+        "ci95_low": 149000.0,
+        "ci95_high": 278500.0
+      },
+      "sharpe_per_event": {
+        "mean": 0.025218247133791928,
+        "std": 0.04728962130627632,
+        "ci95_low": -0.02207137417248439,
+        "ci95_high": 0.07250786844006825
+      },
+      "spread_capture_pnl": {
+        "mean": 416.5,
+        "std": 384.5,
+        "ci95_low": 32.0,
+        "ci95_high": 801.0
+      },
+      "inventory_markout_pnl": {
+        "mean": 64.5,
+        "std": 582.5,
+        "ci95_low": -518.0,
+        "ci95_high": 647.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.07038455995388163,
+        "std": 0.007740440046118367,
+        "ci95_low": 0.06264411990776327,
+        "ci95_high": 0.078125
+      },
+      "inventory_p95": {
+        "mean": 11.5,
+        "std": 1.5,
+        "ci95_low": 10.0,
+        "ci95_high": 13.0
+      },
+      "pull_events": {
+        "mean": 1284.5,
+        "std": 586.5,
+        "ci95_low": 698.0,
+        "ci95_high": 1871.0
+      },
+      "max_inventory": 13,
+      "max_drawdown": 610
+    }
+  },
+  "metric_distributions": {
+    "fixed": {
+      "pnl": {
+        "mean": -17.5,
+        "std": 250.5,
+        "ci95_low": -268.0,
+        "ci95_high": 233.0
+      },
+      "fills": {
+        "mean": 109.0,
+        "std": 1.0,
+        "ci95_low": 108.0,
+        "ci95_high": 110.0
+      },
+      "mean_abs_inventory": {
+        "mean": 5.581,
+        "std": 2.2005,
+        "ci95_low": 3.3805,
+        "ci95_high": 7.7815
+      },
+      "markout_1": {
+        "mean": 1.9862794612794614,
+        "std": 0.004461279461279388,
+        "ci95_low": 1.981818181818182,
+        "ci95_high": 1.9907407407407407
+      },
+      "markout_5": {
+        "mean": 2.0327441077441075,
+        "std": 0.069107744107744,
+        "ci95_low": 1.9636363636363636,
+        "ci95_high": 2.1018518518518516
+      },
+      "markout_20": {
+        "mean": 2.2322301294692615,
+        "std": 0.419146017319729,
+        "ci95_low": 1.8130841121495327,
+        "ci95_high": 2.6513761467889907
+      },
+      "adverse_ratio": {
+        "mean": 0.12365319865319865,
+        "std": 0.0218013468013468,
+        "ci95_low": 0.10185185185185185,
+        "ci95_high": 0.14545454545454545
+      },
+      "max_drawdown": {
+        "mean": 437.5,
+        "std": 274.5,
+        "ci95_low": 163,
+        "ci95_high": 712
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "spread_capture_pnl": {
+        "mean": 218.0,
+        "std": 2.0,
+        "ci95_low": 216.0,
+        "ci95_high": 220.0
+      },
+      "inventory_markout_pnl": {
+        "mean": -235.5,
+        "std": 252.5,
+        "ci95_low": -488.0,
+        "ci95_high": 17.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.02725,
+        "std": 0.0002500000000000002,
+        "ci95_low": 0.027,
+        "ci95_high": 0.0275
+      },
+      "inventory_p95": {
+        "mean": 11.0,
+        "std": 4.0,
+        "ci95_low": 7.0,
+        "ci95_high": 15.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "p50_latency_ns": {
+        "mean": 1950.0,
+        "std": 450.0,
+        "ci95_low": 1500.0,
+        "ci95_high": 2400.0
+      },
+      "p95_latency_ns": {
+        "mean": 2650.0,
+        "std": 150.0,
+        "ci95_low": 2500.0,
+        "ci95_high": 2800.0
+      },
+      "p99_latency_ns": {
+        "mean": 2750.0,
+        "std": 150.0,
+        "ci95_low": 2600.0,
+        "ci95_high": 2900.0
+      },
+      "max_latency_ns": {
+        "mean": 9400.0,
+        "std": 2200.0,
+        "ci95_low": 7200.0,
+        "ci95_high": 11600.0
+      },
+      "throughput_events_s": {
+        "mean": 487819.3686446849,
+        "std": 30006.79711147069,
+        "ci95_low": 457812.57153321424,
+        "ci95_high": 517826.1657561556
+      },
+      "sharpe_per_event": {
+        "mean": 0.006457584373789867,
+        "std": 0.020201825868318174,
+        "ci95_low": -0.013744241494528306,
+        "ci95_high": 0.02665941024210804
+      }
+    },
+    "as": {
+      "pnl": {
+        "mean": -21.0,
+        "std": 248.0,
+        "ci95_low": -269.0,
+        "ci95_high": 227.0
+      },
+      "fills": {
+        "mean": 109.0,
+        "std": 1.0,
+        "ci95_low": 108.0,
+        "ci95_high": 110.0
+      },
+      "mean_abs_inventory": {
+        "mean": 5.581,
+        "std": 2.2005,
+        "ci95_low": 3.3805,
+        "ci95_high": 7.7815
+      },
+      "markout_1": {
+        "mean": 1.953956228956229,
+        "std": 0.01877104377104377,
+        "ci95_low": 1.9351851851851851,
+        "ci95_high": 1.9727272727272727
+      },
+      "markout_5": {
+        "mean": 2.0004208754208754,
+        "std": 0.04587542087542085,
+        "ci95_low": 1.9545454545454546,
+        "ci95_high": 2.0462962962962963
+      },
+      "markout_20": {
+        "mean": 2.204278487524651,
+        "std": 0.43792334733773475,
+        "ci95_low": 1.766355140186916,
+        "ci95_high": 2.6422018348623855
+      },
+      "adverse_ratio": {
+        "mean": 0.15143097643097642,
+        "std": 0.0059764309764309825,
+        "ci95_low": 0.14545454545454545,
+        "ci95_high": 0.1574074074074074
+      },
+      "max_drawdown": {
+        "mean": 438,
+        "std": 274.0,
+        "ci95_low": 164,
+        "ci95_high": 712
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "spread_capture_pnl": {
+        "mean": 214.5,
+        "std": 4.5,
+        "ci95_low": 210.0,
+        "ci95_high": 219.0
+      },
+      "inventory_markout_pnl": {
+        "mean": -235.5,
+        "std": 252.5,
+        "ci95_low": -488.0,
+        "ci95_high": 17.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.02725,
+        "std": 0.0002500000000000002,
+        "ci95_low": 0.027,
+        "ci95_high": 0.0275
+      },
+      "inventory_p95": {
+        "mean": 11.0,
+        "std": 4.0,
+        "ci95_low": 7.0,
+        "ci95_high": 15.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "p50_latency_ns": {
+        "mean": 2300.0,
+        "std": 600.0,
+        "ci95_low": 1700.0,
+        "ci95_high": 2900.0
+      },
+      "p95_latency_ns": {
+        "mean": 3200.0,
+        "std": 100.0,
+        "ci95_low": 3100.0,
+        "ci95_high": 3300.0
+      },
+      "p99_latency_ns": {
+        "mean": 3550.0,
+        "std": 150.0,
+        "ci95_low": 3400.0,
+        "ci95_high": 3700.0
+      },
+      "max_latency_ns": {
+        "mean": 19500.0,
+        "std": 11600.0,
+        "ci95_low": 7900.0,
+        "ci95_high": 31100.0
+      },
+      "throughput_events_s": {
+        "mean": 446879.3833418952,
+        "std": 75491.1340661023,
+        "ci95_low": 371388.2492757929,
+        "ci95_high": 522370.5174079975
+      },
+      "sharpe_per_event": {
+        "mean": 0.006084657463695169,
+        "std": 0.019880301981422703,
+        "ci95_low": -0.013795644517727534,
+        "ci95_high": 0.025964959445117872
+      }
+    },
+    "glft_raw": {
+      "pnl": {
+        "mean": 251.0,
+        "std": 1098.0,
+        "ci95_low": -847.0,
+        "ci95_high": 1349.0
+      },
+      "fills": {
+        "mean": 39.0,
+        "std": 13.0,
+        "ci95_low": 26.0,
+        "ci95_high": 52.0
+      },
+      "mean_abs_inventory": {
+        "mean": 19.00275,
+        "std": 0.23475000000000001,
+        "ci95_low": 18.768,
+        "ci95_high": 19.2375
+      },
+      "markout_1": {
+        "mean": 3.355769230769231,
+        "std": 0.04807692307692313,
+        "ci95_low": 3.3076923076923075,
+        "ci95_high": 3.4038461538461537
+      },
+      "markout_5": {
+        "mean": 3.25,
+        "std": 0.21153846153846168,
+        "ci95_low": 3.0384615384615383,
+        "ci95_high": 3.4615384615384617
+      },
+      "markout_20": {
+        "mean": 4.201923076923077,
+        "std": 1.528846153846154,
+        "ci95_low": 2.673076923076923,
+        "ci95_high": 5.730769230769231
+      },
+      "adverse_ratio": {
+        "mean": 0.22115384615384615,
+        "std": 0.009615384615384623,
+        "ci95_low": 0.21153846153846154,
+        "ci95_high": 0.23076923076923078
+      },
+      "max_drawdown": {
+        "mean": 930,
+        "std": 290.0,
+        "ci95_low": 640,
+        "ci95_high": 1220
+      },
+      "quote_uptime": {
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "spread_capture_pnl": {
+        "mean": 128.0,
+        "std": 40.0,
+        "ci95_low": 88.0,
+        "ci95_high": 168.0
+      },
+      "inventory_markout_pnl": {
+        "mean": 123.0,
+        "std": 1138.0,
+        "ci95_low": -1015.0,
+        "ci95_high": 1261.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.00975,
+        "std": 0.00325,
+        "ci95_low": 0.0065,
+        "ci95_high": 0.013
+      },
+      "inventory_p95": {
+        "mean": 20.0,
+        "std": 0.0,
+        "ci95_low": 20.0,
+        "ci95_high": 20.0
+      },
+      "pull_events": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "p50_latency_ns": {
+        "mean": 9650.0,
+        "std": 450.0,
+        "ci95_low": 9200.0,
+        "ci95_high": 10100.0
+      },
+      "p95_latency_ns": {
+        "mean": 15200.0,
+        "std": 1200.0,
+        "ci95_low": 14000.0,
+        "ci95_high": 16400.0
+      },
+      "p99_latency_ns": {
+        "mean": 18000.0,
+        "std": 1000.0,
+        "ci95_low": 17000.0,
+        "ci95_high": 19000.0
+      },
+      "max_latency_ns": {
+        "mean": 52000.0,
+        "std": 6300.0,
+        "ci95_low": 45700.0,
+        "ci95_high": 58300.0
+      },
+      "throughput_events_s": {
+        "mean": 97730.71800373541,
+        "std": 2803.622013455948,
+        "ci95_low": 94927.09599027947,
+        "ci95_high": 100534.34001719137
+      },
+      "sharpe_per_event": {
+        "mean": 0.006343891105820057,
+        "std": 0.02605145804030138,
+        "ci95_low": -0.019707566934481325,
+        "ci95_high": 0.03239534914612144
+      }
+    },
+    "full": {
+      "pnl": {
+        "mean": 481.0,
+        "std": 967.0,
+        "ci95_low": -486.0,
+        "ci95_high": 1448.0
+      },
+      "fills": {
+        "mean": 91.5,
+        "std": 71.5,
+        "ci95_low": 20.0,
+        "ci95_high": 163.0
+      },
+      "mean_abs_inventory": {
+        "mean": 8.526250000000001,
+        "std": 1.1437499999999998,
+        "ci95_low": 7.3825,
+        "ci95_high": 9.67
+      },
+      "markout_1": {
+        "mean": 2.2762269938650306,
+        "std": 0.9262269938650307,
+        "ci95_low": 1.35,
+        "ci95_high": 3.2024539877300615
+      },
+      "markout_5": {
+        "mean": 1.63420245398773,
+        "std": 1.38420245398773,
+        "ci95_low": 0.25,
+        "ci95_high": 3.01840490797546
+      },
+      "markout_20": {
+        "mean": 2.441564417177914,
+        "std": 0.7915644171779141,
+        "ci95_low": 1.65,
+        "ci95_high": 3.233128834355828
+      },
+      "adverse_ratio": {
+        "mean": 0.3941717791411043,
+        "std": 0.1058282208588957,
+        "ci95_low": 0.2883435582822086,
+        "ci95_high": 0.5
+      },
+      "max_drawdown": {
+        "mean": 428.5,
+        "std": 181.5,
+        "ci95_low": 247,
+        "ci95_high": 610
+      },
+      "quote_uptime": {
+        "mean": 0.35724999999999996,
+        "std": 0.29325,
+        "ci95_low": 0.064,
+        "ci95_high": 0.6505
+      },
+      "spread_capture_pnl": {
+        "mean": 416.5,
+        "std": 384.5,
+        "ci95_low": 32.0,
+        "ci95_high": 801.0
+      },
+      "inventory_markout_pnl": {
+        "mean": 64.5,
+        "std": 582.5,
+        "ci95_low": -518.0,
+        "ci95_high": 647.0
+      },
+      "fees_paid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "fill_rate": {
+        "mean": 0.07038455995388163,
+        "std": 0.007740440046118367,
+        "ci95_low": 0.06264411990776327,
+        "ci95_high": 0.078125
+      },
+      "inventory_p95": {
+        "mean": 11.5,
+        "std": 1.5,
+        "ci95_low": 10.0,
+        "ci95_high": 13.0
+      },
+      "pull_events": {
+        "mean": 1284.5,
+        "std": 586.5,
+        "ci95_low": 698.0,
+        "ci95_high": 1871.0
+      },
+      "p50_latency_ns": {
+        "mean": 113150.0,
+        "std": 38350.0,
+        "ci95_low": 74800.0,
+        "ci95_high": 151500.0
+      },
+      "p95_latency_ns": {
+        "mean": 194300.0,
+        "std": 51400.0,
+        "ci95_low": 142900.0,
+        "ci95_high": 245700.0
+      },
+      "p99_latency_ns": {
+        "mean": 213750.0,
+        "std": 64750.0,
+        "ci95_low": 149000.0,
+        "ci95_high": 278500.0
+      },
+      "max_latency_ns": {
+        "mean": 387550.0,
+        "std": 150050.0,
+        "ci95_low": 237500.0,
+        "ci95_high": 537600.0
+      },
+      "throughput_events_s": {
+        "mean": 9497.03489259311,
+        "std": 2446.0943147473768,
+        "ci95_low": 7050.940577845734,
+        "ci95_high": 11943.129207340487
+      },
+      "sharpe_per_event": {
+        "mean": 0.025218247133791928,
+        "std": 0.04728962130627632,
+        "ci95_low": -0.02207137417248439,
+        "ci95_high": 0.07250786844006825
+      }
+    }
+  },
+  "metadata": {
+    "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "config_sha256": "6d3faf517a100f33ccbd6728b4dfed58c208cf8563c38976d0b4f39f2e7411b4",
+    "regimes": [
+      "quiet"
+    ],
+    "opponents": [
+      "mixed"
+    ],
+    "strategies": [
+      "fixed",
+      "as",
+      "glft_raw",
+      "full"
+    ],
+    "events_per_run": 2000
+  }
+}

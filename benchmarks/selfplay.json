@@ -1,0 +1,66 @@
+{
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "policy": "full",
+      "pnl": 411.9,
+      "pnl_ci95_low": -538.6,
+      "pnl_ci95_high": 1498.1,
+      "max_inventory": 20,
+      "mean_abs_inventory": 14.03985,
+      "fills": 49.0
+    },
+    {
+      "rank": 2,
+      "policy": "as",
+      "pnl": 292.2,
+      "pnl_ci95_low": -469.2,
+      "pnl_ci95_high": 1048.9,
+      "max_inventory": 20,
+      "mean_abs_inventory": 7.32115,
+      "fills": 68.2
+    },
+    {
+      "rank": 3,
+      "policy": "fixed",
+      "pnl": 138.6,
+      "pnl_ci95_low": -808.2,
+      "pnl_ci95_high": 1138.9,
+      "max_inventory": 20,
+      "mean_abs_inventory": 13.584999999999999,
+      "fills": 22.6
+    },
+    {
+      "rank": 4,
+      "policy": "aggressive",
+      "pnl": -456.5,
+      "pnl_ci95_low": -1700.5,
+      "pnl_ci95_high": 682.7,
+      "max_inventory": 20,
+      "mean_abs_inventory": 17.43475,
+      "fills": 49.3
+    },
+    {
+      "rank": 5,
+      "policy": "penny",
+      "pnl": -537.6,
+      "pnl_ci95_low": -1881.5,
+      "pnl_ci95_high": 753.6,
+      "max_inventory": 20,
+      "mean_abs_inventory": 19.7505,
+      "fills": 177.8
+    }
+  ]
+}
