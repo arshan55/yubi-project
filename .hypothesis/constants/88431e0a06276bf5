@@ -1,4 +1,0 @@
-# file: C:\Arshan\Projects\yubi project\src\mmagent\analytics\benchmark.py
-# hypothesis_version: 6.135.26
-
-[0.0, 0.05, 0.1, 0.12, 0.2, 0.25, 0.5, 0.95, 0.99, 1.0, 1000000000.0, 404, 500, 991, 'agent', 'aggressive', 'all', 'as', 'book_ask', 'book_bid', 'buy', 'competing_mms', 'competitor', 'counterparty', 'depth_shock', 'event', 'fair_value', 'fills', 'fixed', 'flash_crash', 'flow_score', 'full', 'full_', 'glft_raw', 'halted', 'informed', 'intensity_a_ask', 'intensity_a_bid', 'intensity_k_ask', 'intensity_k_bid', 'inventory', 'inventory_sniffer', 'latent', 'markout_ewma', 'mid', 'mixed', 'momentum', 'ofi', 'penny', 'public', 'quiet', 'quote_ask', 'quote_bid', 'quote_reason', 'quote_size_ask', 'quote_size_bid', 'regime', 'regime_switching', 'selfplay', 'sell', 'sigma', 'sniper', 'spoofer', 'spread_shock', 'touch_imbalance', 'toxicity', 'toxicity_cooldown', 'volatility_jump']

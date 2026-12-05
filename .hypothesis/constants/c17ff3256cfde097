@@ -1,4 +1,0 @@
-# file: C:\Arshan\Projects\yubi project\src\mmagent\config.py
-# hypothesis_version: 6.135.26
-
-[0.08, 0.15, 0.5, 0.8, 0.92, 1.2, 2.0, 8.0, 100, 2000, 2026, 10000, '#', '.eE', ':', 'exchange', 'false', 'simulation', 'strategy', 'true', 'utf-8']
