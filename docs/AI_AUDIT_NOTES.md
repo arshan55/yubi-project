@@ -105,3 +105,11 @@ Candidate review should specifically check: the GLFT formula’s parameter conve
 - Root cause: live quote presence was used as a proxy for emitted updates.
 - Fix: count changes in the bid/ask/size payload; treat the paired quote snapshot as one logical message batch, consistent with `ExchangeAdapter.send`.
 - Regression: message-rate limits are checked at both the strategy state and simulator adapter boundaries.
+
+## Confirmed benchmark incident — noise-only flow included momentum traders
+
+- Generated: the benchmark passed a 5% momentum probability to the `noise` counterparty profile.
+- Symptom: the opponent label and matrix description implied pure random noise, but those runs contained directional child-order behavior.
+- Root cause: a nonzero default was reused for every profile outside the explicit momentum/all set.
+- Fix: set momentum probability to zero unless the requested profile is `momentum` or `all`.
+- Regression: the opponent parameter mapping is explicit in `analytics/benchmark.py`; rerun the complete held-out matrix after this correction.

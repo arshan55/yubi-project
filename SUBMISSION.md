@@ -14,16 +14,16 @@ The CLI runs a seeded exchange, receives book events, computes quotes, matches s
 CLI benchmark summary and Markdown/JSON report. No graphical UI is applicable.
 
 4. System Architecture & Technical Approach
-Typed event/action boundary separates strategy and transport. The simulator uses price-level queues and deterministic event processing. Microprice weights opposite-side touch sizes; EWMA volatility is estimated online. See `docs/DESIGN.md` for equations, assumptions, and limits.
+Typed event/action boundary separates strategy and transport. FIFO queues model price-time matching. Microprice weights opposing touch sizes; EWMA volatility and per-side A/k fill intensity update online. With δ=1, GLFT uses c1=ln(1+γ/k)/γ and c2=√[γ(1+γ/k)^(k/γ+1)/(2Ak)]. Reservation skew is clip(c2σ+βq); half-spread is max(c1+0.5c2σ, min-edge+positive fee), widened by configurable toxicity. Outward tick rounding preserves edge.
 
 5. Invariants, Concurrency & Edge Conditions
-Named INV1–INV8 regressions cover position bounds including pending same-side size, non-crossed quotes, integer tick/lot and order-size bounds, deterministic trace hashes, idempotent fills and exact ledger arithmetic, drawdown halt/recovery pulls, message/open-order limits, and measured latency percentiles. Hypothesis generates books and matching orders. Venue acknowledgements, cancel-in-flight races, and production transport latency remain untested because the tournament protocol is unavailable.
+Named INV1–INV8 regressions cover position bounds including pending same-side size, non-crossed quotes, integer tick/lot and order-size bounds, deterministic trace hashes, idempotent fills and exact ledger arithmetic, drawdown halt/recovery pulls, message/open-order limits, and measured latency percentiles. Hypothesis generates books and matching orders. Strategy decisions are single-threaded and replayable; benchmark cells are independent processes. Venue acknowledgements, cancel-in-flight races, and production transport latency remain untested because the tournament protocol is unavailable.
 
 6. Empirical Benchmarks & Performance Metrics
 See `benchmarks/results.md` for measured local simulator results, seeds, and runtime. Results are descriptive of this simulator only; they do not establish profitability against the tournament or out-of-sample production markets.
 
 7. Trade-Off Analysis & Scalability Limits
-The clear Python event loop and FIFO structures favor auditability over throughput. At 10× event volume, profiling should first measure event dispatch and per-event allocation; a bounded message queue and compiled matching hot path are possible next steps. One instrument and simplified flow limit external validity.
+The single-instrument Python event loop favors auditability over throughput. At 10× load, `OrderBook.place` best-price scans and per-event list/markout allocation are the hot paths; maintained best-price indexes, bounded rolling statistics, and a separate I/O worker are the remediation. Event-time Sharpe is unannualized, and one-event books omit persistent queue competition.
 
 8. AI Assistance Audit Log (Mandatory)
 OpenAI Codex was used for implementation. [Candidate: confirm any other AI tools used.] Genuine AI-generated defects and fixes are recorded in `docs/AI_AUDIT_NOTES.md`; no incidents will be invented. See that file for the audit status.

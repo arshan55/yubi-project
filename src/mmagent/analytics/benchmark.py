@@ -65,7 +65,7 @@ def run_seed(
     counterparty = Counterparty(
         seed + 991,
         informed_probability=0.2 if opponent in {"informed", "all"} else 0.0,
-        momentum_probability=0.25 if opponent in {"momentum", "all"} else 0.05,
+        momentum_probability=0.25 if opponent in {"momentum", "all"} else 0.0,
         sniper_probability=0.12 if opponent in {"sniper", "all"} else 0.0,
     )
     mid = config.simulation.initial_mid_ticks

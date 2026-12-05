@@ -157,3 +157,14 @@ def test_inv8_strategy_latency_percentiles_are_measured_and_ordered() -> None:
     result = run_seed(cfg, 109, events=250)
     assert result.latency_p95_ns > 0
     assert result.latency_ns >= result.latency_p95_ns
+
+
+def test_rapid_fire_ten_thousand_events_preserves_quote_and_message_limits() -> None:
+    cfg = AppConfig()
+    maker = MarketMaker(cfg)
+    for sequence in range(1, 10_001):
+        mid = 10_000 + (sequence % 9) - 4
+        quote = maker.on_book(_book(sequence, mid))
+        assert quote.bid is None or quote.ask is None or quote.bid < quote.ask
+        assert abs(maker.inventory) <= cfg.exchange.position_limit
+        assert len(maker.message_events) <= cfg.exchange.max_messages_per_interval
