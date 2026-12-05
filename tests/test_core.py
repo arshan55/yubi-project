@@ -363,3 +363,96 @@ def test_stress_and_tournament_configs_load_and_validate() -> None:
     tournament = load_config(Path("configs/tournament_template.yaml"))
     assert stress.exchange.position_limit == 8
     assert tournament.exchange.position_limit == 10
+
+
+def test_order_flow_imbalance_has_expected_bid_sign() -> None:
+    maker = MarketMaker(AppConfig())
+    maker.on_book(BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1))
+    maker.on_book(BookSnapshot(2, (Level(99, 20),), (Level(101, 10),), sequence=2))
+    assert maker.ofi > 0
+
+
+def test_inventory_skew_moves_both_quotes_toward_flattening() -> None:
+    cfg = AppConfig()
+    neutral = MarketMaker(cfg)
+    long = MarketMaker(cfg)
+    long.inventory = 10
+    book = BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1)
+    neutral_quote = neutral.on_book(book)
+    long_quote = long.on_book(book)
+    assert neutral_quote.ask is not None and long_quote.ask is not None
+    assert neutral_quote.bid is not None and long_quote.bid is not None
+    assert long_quote.ask <= neutral_quote.ask
+    assert long_quote.bid < neutral_quote.bid
+
+
+def test_stale_fair_value_requotes_immediately() -> None:
+    from dataclasses import replace
+
+    from mmagent.config import StrategyConfig
+
+    cfg = AppConfig(
+        strategy=replace(StrategyConfig(), ewma_alpha=1.0, stale_ticks=1, volatility_jump_ticks=100)
+    )
+    maker = MarketMaker(cfg)
+    first = maker.on_book(BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1))
+    moved = maker.on_book(BookSnapshot(2, (Level(103, 10),), (Level(105, 10),), sequence=2))
+    assert first.bid is not None
+    assert moved.reason == "stale_requote"
+
+
+def test_small_and_large_glft_parameters_remain_finite() -> None:
+    for gamma, k in ((1e-12, 1.2), (1e6, 1.2), (0.08, 1e-6), (0.08, 1e6)):
+        result = coefficients(gamma, 1.0, k, 0.8)
+        assert math.isfinite(result.c1) and result.c1 > 0
+        assert math.isfinite(result.c2) and result.c2 > 0
+
+
+def test_one_sided_book_degrades_without_emitting_quotes() -> None:
+    maker = MarketMaker(AppConfig())
+    quote = maker.on_book(BookSnapshot(1, (Level(99, 10),), (), sequence=1))
+    assert quote.bid is None and quote.ask is None
+
+
+def test_persistent_one_sided_flow_widens_quotes_and_negative_markout_raises_toxicity() -> None:
+    book = BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1)
+    neutral = MarketMaker(AppConfig())
+    toxic = MarketMaker(AppConfig())
+    for _ in range(10):
+        toxic.record_trade(1)
+    neutral_quote = neutral.on_book(book)
+    toxic_quote = toxic.on_book(book)
+    assert neutral_quote.bid is not None and neutral_quote.ask is not None
+    assert toxic_quote.bid is not None and toxic_quote.ask is not None
+    assert toxic_quote.ask - toxic_quote.bid > neutral_quote.ask - neutral_quote.bid
+
+    picked_off = MarketMaker(AppConfig())
+    picked_off.record_fill("buy", -5.0)
+    picked_off.on_book(BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1))
+    assert picked_off.markout_ewma < 0
+    assert picked_off.toxicity > neutral.toxicity
+
+
+def test_fee_aware_edge_and_notional_limit_are_enforced() -> None:
+    from dataclasses import replace
+
+    from mmagent.config import ExchangeConfig
+
+    book = BookSnapshot(1, (Level(99, 10),), (Level(101, 10),), sequence=1)
+    fee_maker = MarketMaker(AppConfig(exchange=replace(ExchangeConfig(), maker_fee_ticks=2)))
+    fee_quote = fee_maker.on_book(book)
+    assert fee_quote.bid is not None and fee_quote.ask is not None
+    assert fee_maker.fair.value - fee_quote.bid >= 3
+    assert fee_quote.ask - fee_maker.fair.value >= 3
+
+    rebate_maker = MarketMaker(AppConfig(exchange=replace(ExchangeConfig(), maker_fee_ticks=-5)))
+    rebate_quote = rebate_maker.on_book(book)
+    assert rebate_quote.bid is not None and rebate_quote.ask is not None
+    assert rebate_maker.fair.value - rebate_quote.bid >= 1
+    assert rebate_quote.ask - rebate_maker.fair.value >= 1
+
+    notional_maker = MarketMaker(
+        AppConfig(exchange=replace(ExchangeConfig(), max_notional_ticks_lots=50))
+    )
+    notional_quote = notional_maker.on_book(book)
+    assert notional_quote.bid_size == 0 and notional_quote.ask_size == 0

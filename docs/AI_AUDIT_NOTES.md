@@ -8,7 +8,7 @@
 - Fix: declared `rng` as an `init=False` dataclass field.
 - Regression: `test_price_process_is_seeded_and_advances` constructs two instances and compares their event sequences.
 
-Candidate review should specifically check: the GLFT formula’s parameter convention against the challenge source, whether end-of-run inventory marking masks adverse selection, and that the simplified probabilistic fill harness is not described as a queue-accurate simulator.
+Candidate review should specifically check: the GLFT formula’s parameter convention against the challenge source, whether end-of-run inventory marking masks adverse selection, and that the one-event FIFO fill harness is not described as a persistent queue-accurate simulator.
 
 ## Confirmed incident — stale flow-skew variable after directional defense change
 
@@ -73,3 +73,35 @@ Candidate review should specifically check: the GLFT formula’s parameter conve
 - Root cause: rate limiting treated a risk cancellation like a discretionary quote adjustment.
 - Fix: risk-halt pulls bypass the strategy's ordinary quote-update throttle so the adapter can issue cancellations immediately.
 - Regression: `test_inv6_drawdown_kill_halts_until_explicit_recovery` fills the message budget, halts the maker, and verifies both sides are pulled.
+
+## Confirmed documentation incident — fill model was described as probabilistic
+
+- Generated: defense notes said the quick runner used probabilistic fill hits and omitted informed flow.
+- Symptom: `run_seed` inspection showed marketable counterparty orders matching against a one-event FIFO book, with synthetic informed and momentum profiles.
+- Root cause: the documentation retained an earlier simulator description after the benchmark fill path changed.
+- Fix: describe the one-event FIFO queue and its limits; state that informed flow is synthetic and present.
+- Regression: reviewed the defense-note statements against `analytics/benchmark.py` and the report caveat.
+
+## Confirmed incident — configured maker fees did not affect quote edges
+
+- Generated: exchange fees were included in ledger PnL, but the quote builder used only the fee-free `min_edge_ticks` floor.
+- Symptom: positive maker fees could reduce realized edge below the configured minimum even though accounting was correct.
+- Root cause: quote construction and ledger accounting were implemented separately without a fee-edge bridge.
+- Fix: raise the raw quote-edge floor by positive maker fees, keep the configured minimum under rebates, and suppress a side if the final price-band clamp violates the net edge.
+- Regression: `test_fee_aware_edge_and_notional_limit_are_enforced` covers positive fees, negative fees, and notional suppression.
+
+## Confirmed incident — toxicity score weights were code constants
+
+- Generated: composite toxicity and its trade-flow/OFI blend used fixed numerical weights in `MarketMaker.on_book`.
+- Symptom: scenario tuning could not inspect or change the relative contribution of flow, imbalance, markout, and shocks from YAML.
+- Root cause: the initial implementation placed documented defaults directly in strategy code.
+- Fix: move component and subcomponent weights, spread multiplier, size reduction, and skew cap into validated strategy configuration.
+- Regression: config loading and behavioral toxicity/widening tests exercise the configurable defaults.
+
+## Confirmed reporting incident — active quote sides were counted as messages
+
+- Generated: benchmark `messages_per_event` incremented for each non-empty side on every event, even when the quote had not changed.
+- Symptom: the report overstated actual quote-update traffic and did not correspond to the rate limiter's logical update count.
+- Root cause: live quote presence was used as a proxy for emitted updates.
+- Fix: count changes in the bid/ask/size payload; treat the paired quote snapshot as one logical message batch, consistent with `ExchangeAdapter.send`.
+- Regression: message-rate limits are checked at both the strategy state and simulator adapter boundaries.

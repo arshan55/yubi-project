@@ -17,7 +17,7 @@ CLI benchmark summary and Markdown/JSON report. No graphical UI is applicable.
 Typed event/action boundary separates strategy and transport. The simulator uses price-level queues and deterministic event processing. Microprice weights opposite-side touch sizes; EWMA volatility is estimated online. See `docs/DESIGN.md` for equations, assumptions, and limits.
 
 5. Invariants, Concurrency & Edge Conditions
-Tests cover quote separation and tick validity, position bounds, duplicate fill idempotence, exact integer ledger arithmetic, deterministic seeds, and empty/one-sided book handling. This prototype does not claim complete coverage of the original INV1–INV8 list; limitations and unimplemented venue-specific behaviors are documented.
+Named INV1–INV8 regressions cover position bounds including pending same-side size, non-crossed quotes, integer tick/lot and order-size bounds, deterministic trace hashes, idempotent fills and exact ledger arithmetic, drawdown halt/recovery pulls, message/open-order limits, and measured latency percentiles. Hypothesis generates books and matching orders. Venue acknowledgements, cancel-in-flight races, and production transport latency remain untested because the tournament protocol is unavailable.
 
 6. Empirical Benchmarks & Performance Metrics
 See `benchmarks/results.md` for measured local simulator results, seeds, and runtime. Results are descriptive of this simulator only; they do not establish profitability against the tournament or out-of-sample production markets.

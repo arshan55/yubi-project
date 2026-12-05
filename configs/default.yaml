@@ -6,9 +6,11 @@ exchange:
   max_order_size: 5
   position_limit: 20
   price_band_ticks: 10000
+  max_notional_ticks_lots: 1000000000
   maker_fee_ticks: 0
   max_messages_per_interval: 20
   interval_events: 10
+  max_open_orders: 10
   counterparty_visible: false
   price_time_priority: true
 strategy:
@@ -33,6 +35,16 @@ strategy:
   volatility_jump_ticks: 8.0
   drawdown_limit_ticks: 100
   toxicity_side_protection_scale: 2.0
+  # Toxicity components are normalized weights; flow uses an equal trade/OFI blend.
+  tox_flow_weight: 0.45
+  tox_imbalance_weight: 0.2
+  tox_markout_weight: 0.15
+  tox_shock_weight: 0.2
+  tox_tradeflow_weight: 0.5
+  tox_ofi_weight: 0.5
+  tox_spread_multiplier: 2.0
+  tox_size_reduction: 0.75
+  max_inventory_skew_ticks: 10.0
 simulation:
   events: 2000
   initial_mid_ticks: 10000

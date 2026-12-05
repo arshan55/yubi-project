@@ -85,6 +85,7 @@ def run_seed(
     max_inventory = 0
     quote_live = 0
     messages = 0
+    last_quote_state: tuple[int | None, int | None, int, int] | None = None
     ablation = strategy.removeprefix("full_") if strategy.startswith("full_") else "full"
     maker_config = replace(
         config, strategy=replace(config.strategy, seed=seed ^ config.strategy.seed)
@@ -134,7 +135,10 @@ def run_seed(
         ):
             raise AssertionError("quote quantity exceeds configured size ceiling")
         latencies.append(time.perf_counter_ns() - start)
-        messages += int(quote.bid is not None) + int(quote.ask is not None)
+        quote_state = (quote.bid, quote.ask, quote.bid_size, quote.ask_size)
+        if quote_state != last_quote_state:
+            messages += 1
+            last_quote_state = quote_state
         quote_live += int(quote.bid is not None or quote.ask is not None)
         pull_events += int(quote.reason in {"halted", "toxicity_cooldown", "volatility_jump"})
         decision = counterparty.decide(mid, round(process.latent), momentum, regime)

@@ -160,16 +160,24 @@ class MarketMaker:
             aq = sum(max(0, x.size) for x in book.asks[:5])
             size_imbalance = (bq - aq) / max(1, bq + aq)
         self.touch_imbalance = size_imbalance
-        flow_toxicity = min(1.0, 0.5 * abs(flow_score) + 0.5 * abs(ofi))
+        signal_weight = s.tox_tradeflow_weight + s.tox_ofi_weight
+        flow_toxicity = min(
+            1.0,
+            (s.tox_tradeflow_weight * abs(flow_score) + s.tox_ofi_weight * abs(ofi))
+            / signal_weight,
+        )
         jump = self.volatility.last_was_jump
         shock_score = float(self.depth_shock or self.spread_shock)
-        self.toxicity = min(
-            1.0,
-            0.45 * flow_toxicity
-            + 0.2 * abs(size_imbalance)
-            + 0.15 * min(1.0, negative_markout / max(1.0, s.base_half_spread_ticks))
-            + 0.2 * shock_score,
+        total_toxicity_weight = (
+            s.tox_flow_weight + s.tox_imbalance_weight + s.tox_markout_weight + s.tox_shock_weight
         )
+        toxicity_score = (
+            s.tox_flow_weight * flow_toxicity
+            + s.tox_imbalance_weight * abs(size_imbalance)
+            + s.tox_markout_weight * min(1.0, negative_markout / max(1.0, s.base_half_spread_ticks))
+            + s.tox_shock_weight * shock_score
+        ) / total_toxicity_weight
+        self.toxicity = max(0.0, min(1.0, toxicity_score))
         if self.ablation == "no_toxicity":
             self.toxicity = 0.0
         if self.ablation != "no_pull" and (jump or self.toxicity >= s.max_toxicity):
@@ -190,10 +198,14 @@ class MarketMaker:
             if self.ablation == "no_inventory_skew"
             else s.inventory_skew_ticks_per_lot * self.inventory
         )
-        skew = max(-10.0, min(10.0, coef.c2 * sigma + inventory_term))
+        skew = max(
+            -s.max_inventory_skew_ticks,
+            min(s.max_inventory_skew_ticks, coef.c2 * sigma + inventory_term),
+        )
         half = coef.c1 + 0.5 * coef.c2 * sigma
-        half = max(s.min_edge_ticks, half) * (
-            1.0 if self.ablation == "no_widen" else 1.0 + 2.0 * self.toxicity
+        required_edge = s.min_edge_ticks + max(0, self.config.exchange.maker_fee_ticks)
+        half = max(required_edge, half) * (
+            1.0 if self.ablation == "no_widen" else 1.0 + s.tox_spread_multiplier * self.toxicity
         )
         directional_flow = flow_score + ofi
         protection = (
@@ -204,6 +216,10 @@ class MarketMaker:
         jitter = self.rng.randint(-s.jitter_ticks, s.jitter_ticks) if s.jitter_ticks else 0
         bid = math.floor(fv - skew - half - bid_protection) + jitter
         ask = math.ceil(fv - skew + half + ask_protection) + jitter
+        # The fee-aware floor applies to the final fair-value edge after skew,
+        # protection, and jitter. Negative maker fees cannot erode min_edge.
+        bid = min(bid, math.floor(fv - required_edge))
+        ask = max(ask, math.ceil(fv + required_edge))
         mid = (
             (book.best_bid + book.best_ask) // 2
             if book.best_bid is not None and book.best_ask is not None
@@ -216,19 +232,26 @@ class MarketMaker:
             bid, ask = min(bid, ask - 1), max(ask, bid + 1)
         nominal_size = round(
             min(s.max_quote_size, self.config.exchange.max_order_size)
-            * (1.0 if self.ablation == "no_size" else 1.0 - 0.75 * self.toxicity)
+            * (1.0 if self.ablation == "no_size" else 1.0 - s.tox_size_reduction * self.toxicity)
         )
         bid_capacity = max(0, self.config.exchange.position_limit - self.inventory)
         ask_capacity = max(0, self.config.exchange.position_limit + self.inventory)
+        max_notional = self.config.exchange.max_notional_ticks_lots
+        while bid_capacity and abs(self.inventory + bid_capacity) * bid > max_notional:
+            bid_capacity -= 1
+        while ask_capacity and abs(self.inventory - ask_capacity) * ask > max_notional:
+            ask_capacity -= 1
         min_size = self.config.exchange.min_order_size
         bid_size = (
             min(nominal_size, bid_capacity)
             if self.risk.can_quote("buy", self.inventory, self.pnl_ticks_lots)
+            and fv - bid >= required_edge
             else 0
         )
         ask_size = (
             min(nominal_size, ask_capacity)
             if self.risk.can_quote("sell", self.inventory, self.pnl_ticks_lots)
+            and ask - fv >= required_edge
             else 0
         )
         bid_size = bid_size if bid_size >= min_size else 0
@@ -248,13 +271,24 @@ class MarketMaker:
             and self.event_count - self.message_events[0] >= self.config.exchange.interval_events
         ):
             self.message_events.popleft()
+        quote_changed = self.last_quote is None or (
+            quote.bid,
+            quote.ask,
+            quote.bid_size,
+            quote.ask_size,
+        ) != (
+            self.last_quote.bid,
+            self.last_quote.ask,
+            self.last_quote.bid_size,
+            self.last_quote.ask_size,
+        )
         if (
-            quote != self.last_quote
+            quote_changed
             and len(self.message_events) >= self.config.exchange.max_messages_per_interval
             and not self.risk.halted
         ):
             return self.last_quote or Quote(None, None, 0, 0, "rate_limited")
-        if quote != self.last_quote:
+        if quote_changed:
             self.message_events.append(self.event_count)
         self.last_quote_fair = fv
         self.last_quote = quote

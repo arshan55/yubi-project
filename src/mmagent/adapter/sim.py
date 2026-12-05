@@ -30,15 +30,16 @@ class SimExchangeAdapter:
         return self.events.popleft() if self.events else None
 
     def send(self, actions: Sequence[Action]) -> None:
+        while (
+            self.message_events
+            and self.event_sequence - self.message_events[0] >= self.config.interval_events
+        ):
+            self.message_events.popleft()
+        if not actions or len(self.message_events) >= self.config.max_messages_per_interval:
+            return
+        # A sequence of side actions is one atomic transport message/batch.
+        self.message_events.append(self.event_sequence)
         for action in actions:
-            while (
-                self.message_events
-                and self.event_sequence - self.message_events[0] >= self.config.interval_events
-            ):
-                self.message_events.popleft()
-            if len(self.message_events) >= self.config.max_messages_per_interval:
-                break
-            self.message_events.append(self.event_sequence)
             if action.kind is ActionKind.CANCEL:
                 if action.order_id is not None:
                     self.exchange.book.cancel(action.order_id)

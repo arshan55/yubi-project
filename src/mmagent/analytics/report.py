@@ -125,7 +125,7 @@ def write_report(
         "Sharpe is per event and unannualized because simulated event time has no exchange clock rate.",
         "Configured flat maker fee/rebate in ticks per lot is included; taker fees are not modeled.",
         "",
-        "| Strategy | Mean PnL | 95% CI | Spread capture | Inventory PnL | Fees | Fills | Fill rate | Mean/p95/max abs inv | Markout 1/5/20 | Adverse fills | Max DD | Pulls | Uptime | Sharpe/event | p50/p95/p99/max ns | events/s |",
+        "| Strategy | Mean PnL | 95% CI | Spread capture | Inventory PnL | Fees | Fills | Fill rate | Mean / mean-run p95 / mean-run max abs inv | Markout 1/5/20 | Adverse fills | Mean max DD | Pulls | Uptime | Sharpe/event | Mean-run p50/p95/p99/max ns | events/s |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for name, row in summary.items():

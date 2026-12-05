@@ -1,5 +1,6 @@
 """Validated YAML configuration."""
 
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,7 @@ class ExchangeConfig:
     max_order_size: int = 5
     position_limit: int = 20
     price_band_ticks: int = 10000
+    max_notional_ticks_lots: int = 2**63 - 1
     maker_fee_ticks: int = 0
     max_messages_per_interval: int = 20
     interval_events: int = 10
@@ -44,6 +46,15 @@ class StrategyConfig:
     volatility_jump_ticks: float = 8.0
     drawdown_limit_ticks: int = 100
     toxicity_side_protection_scale: float = 2.0
+    tox_flow_weight: float = 0.45
+    tox_imbalance_weight: float = 0.2
+    tox_markout_weight: float = 0.15
+    tox_shock_weight: float = 0.2
+    tox_tradeflow_weight: float = 0.5
+    tox_ofi_weight: float = 0.5
+    tox_spread_multiplier: float = 2.0
+    tox_size_reduction: float = 0.75
+    max_inventory_skew_ticks: float = 10.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,8 +77,15 @@ class AppConfig:
             )
         if e.max_order_size < e.min_order_size or s.max_quote_size < e.min_order_size:
             raise ValueError("maximum order/quote size must be at least the minimum")
-        if e.max_messages_per_interval <= 0 or e.max_open_orders <= 0 or e.price_band_ticks <= 0:
-            raise ValueError("message limit, open-order limit, and price band must be positive")
+        if s.min_edge_ticks <= 0 or s.max_quote_size <= 0:
+            raise ValueError("minimum edge and quote size must be positive")
+        if (
+            e.max_messages_per_interval <= 0
+            or e.max_open_orders <= 0
+            or e.price_band_ticks <= 0
+            or e.max_notional_ticks_lots <= 0
+        ):
+            raise ValueError("message/order limits, notional, and price band must be positive")
         if not 0 < s.ewma_alpha <= 1 or s.base_half_spread_ticks <= 0:
             raise ValueError("EWMA alpha must be in (0, 1] and spread must be positive")
         if (
@@ -92,6 +110,31 @@ class AppConfig:
             or s.quote_refresh_events <= 0
         ):
             raise ValueError("quote size, trust size and refresh interval are inconsistent")
+        toxicity_weights = (
+            s.tox_flow_weight,
+            s.tox_imbalance_weight,
+            s.tox_markout_weight,
+            s.tox_shock_weight,
+            s.tox_tradeflow_weight,
+            s.tox_ofi_weight,
+        )
+        if (
+            not all(math.isfinite(value) for value in toxicity_weights)
+            or not math.isfinite(s.tox_spread_multiplier)
+            or not math.isfinite(s.tox_size_reduction)
+            or not math.isfinite(s.max_inventory_skew_ticks)
+            or any(value < 0 for value in toxicity_weights)
+            or s.tox_flow_weight
+            + s.tox_imbalance_weight
+            + s.tox_markout_weight
+            + s.tox_shock_weight
+            <= 0
+            or s.tox_tradeflow_weight + s.tox_ofi_weight <= 0
+            or s.tox_spread_multiplier < 0
+            or not 0 <= s.tox_size_reduction <= 1
+            or s.max_inventory_skew_ticks <= 0
+        ):
+            raise ValueError("toxicity weights and defense scales are invalid")
         if sim.events <= 0 or sim.initial_mid_ticks <= 0:
             raise ValueError("simulation events and initial price must be positive")
 

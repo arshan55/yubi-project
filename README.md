@@ -40,7 +40,7 @@ The strategy has no transport dependency. `ExchangeAdapter` describes the event/
 
 `configs/default.yaml` documents units and exchange knobs. Price, flow, and strategy-jitter use independently derived deterministic standard-library random streams. Calibration uses seeds 0–49; held-out reports use seeds 1000–1099. Prices and sizes are integer ticks/lots in the book and ledger. The runtime has no third-party dependencies; `requirements.lock` pins development tools and their direct dependencies, while the Docker base image is pinned. Benchmark output records seeds, a config hash, Python version, and machine platform. Quick metrics are illustrative simulator results, not tournament performance claims.
 
-The simulator assumes one instrument, integer price ticks, lot quantities, FIFO price-time priority, and synthetic public trades. Config keys cover tick/lot sizes, min/max order sizes, position and price-band limits, maker fee in ticks per lot, message budget, GLFT priors, flow windows, toxicity thresholds, jump/cooldown settings, and drawdown limits. Taker fees, live order acknowledgements, and the actual tournament protocol are not available in the assignment PDF.
+The simulator assumes one instrument, integer price ticks, lot quantities, FIFO price-time priority, and synthetic public trades. Config keys cover tick/lot sizes, min/max order sizes, position and price-band limits, maker fee in ticks per lot, message and open-order budgets, GLFT priors, flow windows, toxicity thresholds, jump/cooldown settings, and drawdown limits. Taker fees, live order acknowledgements, and the actual tournament protocol are not available in the assignment PDF.
 
 ## Freeze and submission
 

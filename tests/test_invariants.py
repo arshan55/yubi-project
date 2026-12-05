@@ -124,6 +124,16 @@ def test_inv7_message_budget_is_enforced_across_changing_quotes() -> None:
     assert len(adapter.own_order_ids) == 1
     assert sum(len(queue) for queue in exchange.book.bids.values()) == 1
 
+    rate_exchange = Exchange()
+    rate_adapter = SimExchangeAdapter(
+        rate_exchange,
+        replace(ExchangeConfig(), max_messages_per_interval=1, interval_events=10),
+    )
+    rate_adapter.send([Action(ActionKind.PLACE, Side.BUY, 9_000, 1)])
+    rate_adapter.send([Action(ActionKind.PLACE, Side.BUY, 8_999, 1)])
+    assert len(rate_adapter.message_events) == 1
+    assert sum(len(queue) for queue in rate_exchange.book.bids.values()) == 1
+
     position_exchange = Exchange()
     position_adapter = SimExchangeAdapter(
         position_exchange,
@@ -142,7 +152,7 @@ def test_inv7_message_budget_is_enforced_across_changing_quotes() -> None:
     )
 
 
-def test_inv8_measured_strategy_latency_p99_is_below_one_millisecond() -> None:
+def test_inv8_strategy_latency_percentiles_are_measured_and_ordered() -> None:
     cfg = AppConfig(simulation=SimulationConfig(events=250, initial_mid_ticks=10_000))
     result = run_seed(cfg, 109, events=250)
     assert result.latency_p95_ns > 0

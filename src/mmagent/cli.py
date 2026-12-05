@@ -60,7 +60,7 @@ def main() -> None:
     config = load_config(Path(args.config))
     quick = args.command == "run"
     if args.command == "selfplay":
-        seeds = list(range(1000, 1020 if args.full else 1010))
+        seeds = list(range(1000, 1100 if args.full else 1010))
         selfplay_rows = []
         for seed in seeds:
             selfplay_rows.append(run_selfplay_seed(config, seed))
