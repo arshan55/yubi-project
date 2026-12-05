@@ -65,3 +65,11 @@ Candidate review should specifically check: the GLFT formula’s parameter conve
 - Root cause: the test did not advance sequence/time for a new market event.
 - Fix: create a new snapshot with a higher sequence.
 - Regression: the corrected test now reaches the inventory check; separate duplicate-event tests retain coverage of idempotent rejection.
+
+## Confirmed incident — rate limiter could retain a quote after a drawdown halt
+
+- Generated: ordinary quote updates and a risk-triggered pull used the same rate-limit branch, which could return the previous live quote when the message budget was exhausted.
+- Symptom: inspection of the kill-switch path showed a halted maker could return its last bid and ask instead of the required pull.
+- Root cause: rate limiting treated a risk cancellation like a discretionary quote adjustment.
+- Fix: risk-halt pulls bypass the strategy's ordinary quote-update throttle so the adapter can issue cancellations immediately.
+- Regression: `test_inv6_drawdown_kill_halts_until_explicit_recovery` fills the message budget, halts the maker, and verifies both sides are pulled.

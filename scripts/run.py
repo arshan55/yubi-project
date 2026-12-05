@@ -1,15 +1,16 @@
 """Source-tree CLI entry point; works without editable installation."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from mmagent.cli import main
+from mmagent.cli import main  # noqa: E402
 
-if len(sys.argv) > 1:
-    main()
-else:
-    sys.argv.append("run")
-    main()
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        main()
+    else:
+        sys.argv.append("run")
+        main()

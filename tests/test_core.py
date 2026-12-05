@@ -352,3 +352,14 @@ def test_benchmark_records_one_intensity_outcome_per_quoted_side() -> None:
     cfg = AppConfig(simulation=type(AppConfig().simulation)(events=100, initial_mid_ticks=10000))
     result = run_seed(cfg, 31, events=100)
     assert result.intensity_observations <= 2 * 100
+
+
+def test_stress_and_tournament_configs_load_and_validate() -> None:
+    from pathlib import Path
+
+    from mmagent.config import load_config
+
+    stress = load_config(Path("configs/stress.yaml"))
+    tournament = load_config(Path("configs/tournament_template.yaml"))
+    assert stress.exchange.position_limit == 8
+    assert tournament.exchange.position_limit == 10

@@ -1,6 +1,6 @@
-# Yubi Challenge: Problem 3 — Adversarial Market-Making Agent
+Run the sample evaluation from a clean checkout: `make run`
 
-**Run the benchmark from a clean checkout:** `make run` (or `python scripts/run.py run`)
+# Yubi Challenge: Problem 3 — Adversarial Market-Making Agent
 
 A deterministic, integer-tick market-making research prototype with a small price-time-priority exchange simulator, configurable risk controls, baselines, and held-out seeded evaluation. It is designed to be explainable; it is not connected to a live venue.
 

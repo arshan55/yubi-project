@@ -251,6 +251,7 @@ class MarketMaker:
         if (
             quote != self.last_quote
             and len(self.message_events) >= self.config.exchange.max_messages_per_interval
+            and not self.risk.halted
         ):
             return self.last_quote or Quote(None, None, 0, 0, "rate_limited")
         if quote != self.last_quote:

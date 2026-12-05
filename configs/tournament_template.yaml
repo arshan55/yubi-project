@@ -1,0 +1,39 @@
+# Replace these conservative values only after the official venue protocol arrives.
+# All monetary prices are integer ticks; quantities are integer lots.
+exchange:
+  tick_size: 1
+  lot_size: 1
+  min_order_size: 1
+  max_order_size: 5
+  position_limit: 10
+  price_band_ticks: 10000
+  maker_fee_ticks: 0
+  max_messages_per_interval: 10
+  interval_events: 10
+  counterparty_visible: false
+  price_time_priority: true
+strategy:
+  base_half_spread_ticks: 2.0
+  inventory_skew_ticks_per_lot: 0.2
+  volatility_spread_scale: 0.6
+  max_quote_size: 3
+  min_edge_ticks: 1
+  ewma_alpha: 0.15
+  seed: 2026
+  gamma: 0.08
+  intensity_a: 0.8
+  intensity_k: 1.2
+  max_toxicity: 0.8
+  stale_ticks: 3
+  cooldown_events: 10
+  flow_window: 20
+  trust_size: 2
+  max_trust_size: 50
+  quote_refresh_events: 1
+  jitter_ticks: 0
+  volatility_jump_ticks: 8.0
+  drawdown_limit_ticks: 80
+  toxicity_side_protection_scale: 2.0
+simulation:
+  events: 2000
+  initial_mid_ticks: 10000

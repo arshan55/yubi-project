@@ -3,15 +3,32 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
-from mmagent.analytics.benchmark import run_seed, run_selfplay_seed
+from mmagent.analytics.benchmark import Result, run_seed, run_selfplay_seed
 from mmagent.analytics.metrics import summarize
 from mmagent.analytics.report import write_report
-from mmagent.config import load_config
+from mmagent.config import AppConfig, load_config
+
+
+def _run_benchmark_cell(
+    config: AppConfig,
+    seeds: list[int],
+    regime: str,
+    opponent: str,
+    strategies: list[str],
+) -> list[Result]:
+    """Run one independent matrix cell; safe to distribute across processes."""
+    return [
+        run_seed(config, seed, strat, regime=regime, opponent=opponent)
+        for seed in seeds
+        for strat in strategies
+    ]
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,9 +172,9 @@ def main() -> None:
     )
     trace_rows: list[dict[str, object]] = []
     results = []
-    for regime in regimes:
-        print(f"Running regime: {regime}", flush=True)
-        for opponent in opponents:
+    cells = [(regime, opponent) for regime in regimes for opponent in opponents]
+    if quick:
+        for regime, opponent in cells:
             for seed in seeds:
                 for strat in strategies:
                     results.append(
@@ -168,10 +185,35 @@ def main() -> None:
                             regime=regime,
                             opponent=opponent,
                             trace=trace_rows
-                            if quick and getattr(args, "trace", False) and strat == "full"
+                            if getattr(args, "trace", False) and strat == "full"
                             else None,
                         )
                     )
+    else:
+        tasks = [
+            (regime, opponent, strategy) for regime, opponent in cells for strategy in strategies
+        ]
+        workers = min(8, os.cpu_count() or 1, len(tasks))
+        print(
+            f"Running {len(tasks)} cells across {workers} workers",
+            flush=True,
+        )
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(_run_benchmark_cell, config, seeds, regime, opponent, [strategy]): (
+                    regime,
+                    opponent,
+                    strategy,
+                )
+                for regime, opponent, strategy in tasks
+            }
+            for future in as_completed(futures):
+                regime, opponent, strategy = futures[future]
+                results.extend(future.result())
+                print(
+                    f"Completed {regime} / {opponent} / {strategy} ({len(results)} runs)",
+                    flush=True,
+                )
     metadata = {
         "python": sys.version,
         "platform": platform.platform(),

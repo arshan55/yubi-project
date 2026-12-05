@@ -16,6 +16,7 @@ class ExchangeConfig:
     maker_fee_ticks: int = 0
     max_messages_per_interval: int = 20
     interval_events: int = 10
+    max_open_orders: int = 10
     counterparty_visible: bool = False
     price_time_priority: bool = True
 
@@ -65,8 +66,8 @@ class AppConfig:
             )
         if e.max_order_size < e.min_order_size or s.max_quote_size < e.min_order_size:
             raise ValueError("maximum order/quote size must be at least the minimum")
-        if e.max_messages_per_interval <= 0 or e.price_band_ticks <= 0:
-            raise ValueError("message limit and price band must be positive")
+        if e.max_messages_per_interval <= 0 or e.max_open_orders <= 0 or e.price_band_ticks <= 0:
+            raise ValueError("message limit, open-order limit, and price band must be positive")
         if not 0 < s.ewma_alpha <= 1 or s.base_half_spread_ticks <= 0:
             raise ValueError("EWMA alpha must be in (0, 1] and spread must be positive")
         if (
