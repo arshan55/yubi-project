@@ -2,7 +2,7 @@ Submission Header: Problem 3 — Adversarial Market-Making Agent
 Candidate Name: ARSHAN KHAN
 Institution & Roll Identifier: VIT Bhopal University
 GitHub Repository Link: [https://github.com/arshan55/yubi-project]
-Target Commit Hash: dadd9f3032dd9b8b3284577607818e0dd55d886a
+Target Commit Hash: a07e3530da73af0b1500f38620036cbbcf1de3fd
 
 1. Problem Definition
 Build an explainable market maker for a continuous single-instrument limit order book that seeks spread capture while limiting inventory and adverse-selection exposure. The local simulator is a research proxy, not the tournament venue.
