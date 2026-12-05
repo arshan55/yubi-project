@@ -222,6 +222,7 @@ def main() -> None:
         "opponents": opponents,
         "strategies": strategies,
         "events_per_run": config.simulation.events,
+        "bootstrap_samples": 50,
     }
     report_summary = write_report(results, seeds, Path("benchmarks"), metadata)
     print("Held-out simulator benchmark (seed range 1000+)")

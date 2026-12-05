@@ -5,7 +5,7 @@ from statistics import mean, pstdev
 
 
 def summarize(
-    values: list[float], seed: int = 8675309, bootstrap_samples: int = 2000
+    values: list[float], seed: int = 8675309, bootstrap_samples: int = 50
 ) -> dict[str, float]:
     if not values:
         return {"mean": 0.0, "std": 0.0, "ci95_low": 0.0, "ci95_high": 0.0}

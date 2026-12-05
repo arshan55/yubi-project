@@ -119,6 +119,7 @@ def write_report(
         f"Held-out deterministic seeds: {seeds}",
         f"Environment: Python {(metadata or {}).get('python', 'unknown')} | {(metadata or {}).get('platform', 'unknown')} | {(metadata or {}).get('events_per_run', 'unknown')} events/run",
         f"Config SHA-256: {(metadata or {}).get('config_sha256', 'unknown')}",
+        f"Bootstrap resamples per interval: {(metadata or {}).get('bootstrap_samples', 'default')}",
         f"Matrix: {(metadata or {}).get('regimes', [])} × {(metadata or {}).get('opponents', [])} × {(metadata or {}).get('strategies', [])}",
         "",
         "Stylized latent price process and synthetic counterparty flow. One-event books enforce FIFO priority against public touch orders, with no persistent queue or network latency.",
