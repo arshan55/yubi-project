@@ -1,8 +1,8 @@
 Submission Header: Problem 3 — Adversarial Market-Making Agent
-Candidate Name: [Full Name]
-Institution & Roll Identifier: [College Name | Roll Number]
-GitHub Repository Link: [URL]
-Target Commit Hash: [Exact 7-to-40 character SHA]
+Candidate Name: ARSHAN KHAN
+Institution & Roll Identifier: VIT Bhopal University
+GitHub Repository Link: [https://github.com/arshan55/yubi-project]
+Target Commit Hash: dadd9f3032dd9b8b3284577607818e0dd55d886a
 
 1. Problem Definition
 Build an explainable market maker for a continuous single-instrument limit order book that seeks spread capture while limiting inventory and adverse-selection exposure. The local simulator is a research proxy, not the tournament venue.
@@ -20,7 +20,7 @@ Typed event/action boundary separates strategy and transport. FIFO queues model 
 Named INV1–INV8 regressions cover position bounds including pending same-side size, non-crossed quotes, integer tick/lot and order-size bounds, deterministic trace hashes, idempotent fills and exact ledger arithmetic, drawdown halt/recovery pulls, message/open-order limits, and measured latency percentiles. Hypothesis generates books and matching orders. Strategy decisions are single-threaded and replayable; benchmark cells are independent processes. Venue acknowledgements, cancel-in-flight races, and production transport latency remain untested because the tournament protocol is unavailable.
 
 6. Empirical Benchmarks & Performance Metrics
-The final held-out matrix contains 10 deterministic seeds (1000–1009), 2,000 events per run, and 528 strategy/regime/opponent cells. The full policy averages 3,948 tick-lots PnL (50-resample bootstrap interval: 3,154–4,975), versus −713 for fixed spread and −711 for Avellaneda–Stoikov; raw GLFT averages 6,303 while reaching higher inventory (mean absolute inventory 18.28 versus 10.06 for full). These descriptive results show material policy trade-offs and do not establish profitability. Ten seeds and 50 bootstrap resamples give exploratory intervals only. See `benchmarks/results.md` for the complete matrix, latency, fill, markout, and runtime metrics. Results are limited to this stylized simulator and do not establish performance against the tournament or out-of-sample production markets.
+The current bounded held-out evaluation uses seeds 1000–1009, 2,000 events per run, 3 regimes (quiet, trending, high volatility), 4 opponent profiles (noise, informed, momentum, mixed/adversarial), and 4 strategies (fixed spread, Avellaneda–Stoikov, raw GLFT, and full policy): 48 cells and 480 runs total. Across this grid, mean PnL was 7,633 tick-lots for the full policy, 11,815 for raw GLFT, −1,717 for fixed spread, and −1,713 for Avellaneda–Stoikov. The full policy's average absolute inventory was 11.09 lots versus 17.95 for raw GLFT; the raw GLFT policy therefore had higher PnL in this sample alongside higher inventory exposure. These pooled descriptive results are exploratory, rely on only 10 seeds and 50 bootstrap resamples, and do not establish profitability. This is a bounded evaluation, not the full 6-regime × 8-opponent × 11-policy matrix. See `benchmarks/results.md` for per-cell intervals, latency, fill, markout, and runtime metrics. Results are limited to this stylized simulator and do not establish performance against the tournament or out-of-sample production markets.
 
 7. Trade-Off Analysis & Scalability Limits
 The single-instrument Python event loop favors auditability over throughput. At 10× load, `OrderBook.place` best-price scans and per-event list/markout allocation are the hot paths; maintained best-price indexes, bounded rolling statistics, and a separate I/O worker are the remediation. Event-time Sharpe is unannualized, and one-event books omit persistent queue competition.
